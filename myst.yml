@@ -33,23 +33,23 @@ project:
     - format: pdf
       id: lecture-script
       output: exports/ml-intro.pdf
-      articles:
+      toc:
         - file: intro/ml-intro.ipynb
         - title: Recap
-          children: 
+          children:
             - file: recap/python-intro-short.ipynb
             - file: recap/math-recap.ipynb
             - file: recap/numpy-intro.ipynb
         - title: Supervised Algorithms
           children:
-          - file: ncc/ncc.ipynb
-          - file: knn.ipynb
-          - file: linear-regression.ipynb
-          - file: perceptrons.ipynb
-        - title: Unupervised Algorithms
+            - file: ncc/ncc.ipynb
+            - file: knn.ipynb
+            - file: linear-regression.ipynb
+            - file: perceptrons.ipynb
+        - title: Unsupervised Algorithms
           children:
-          - file: clustering.ipynb
-          - file: pca.ipynb
+            - file: clustering.ipynb
+            - file: pca.ipynb
 site:
   template: book-theme
   options:
