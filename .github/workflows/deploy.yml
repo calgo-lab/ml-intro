@@ -49,6 +49,13 @@ jobs:
         run: npm install -g jupyter-book
       - name: Build PDF Assets
         run: jupyter-book build --pdf
+      # Embed figures into the notebooks (CI copy only), so the notebooks offered
+      # for download on the site and the slides contain their images.
+      # Runs after the PDF build, which keeps using the original figure files.
+      - name: Embed Figures Into Notebooks
+        run: |
+          python -m pip install --upgrade pymupdf
+          python scripts/embed_figures.py
       - name: Build HTML Assets
         run: jupyter-book build --html
       - name: Build Jupyter Notebook Slides
